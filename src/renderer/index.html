@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self'">
+<title>窗口暂存夹</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="titlebar">
+    <div class="brand">
+      <span class="brand-name">窗口暂存夹</span>
+      <span class="badge" id="taskCount">0</span>
+    </div>
+    <div class="title-actions">
+      <div class="views">
+        <button class="icon-btn view-btn active" data-view="tree" title="树形视图">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12h-8"/><path d="M21 6H8"/><path d="M21 18h-8"/>
+            <path d="M3 6v4c0 1.1.9 2 2 2h3"/><path d="M3 10v6c0 1.1.9 2 2 2h3"/>
+          </svg>
+        </button>
+        <button class="icon-btn view-btn" data-view="queue" title="队列视图（先进先出）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M8 6h13M8 12h13M8 18h13"/>
+            <path d="M3 6h.01M3 12h.01M3 18h.01"/>
+          </svg>
+        </button>
+        <button class="icon-btn view-btn" data-view="stack" title="堆栈视图（后进先出）">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/>
+            <path d="m22 12.18-8.58 3.91a2 2 0 0 1-1.66 0L2 12.18"/>
+            <path d="m22 17.18-8.58 3.91a2 2 0 0 1-1.66 0L2 17.18"/>
+          </svg>
+        </button>
+      </div>
+      <button class="icon-btn" id="pinBtn" title="切换窗口置顶">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 17v5"/>
+          <path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>
+        </svg>
+      </button>
+      <button class="icon-btn" id="minBtn" title="左键最小化 · 右键退出">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+          <path d="M5 12h14"/>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <div class="addbar">
+    <input id="newTaskInput" type="text" placeholder="添加待办，回车确认" autocomplete="off" spellcheck="false">
+    <button id="addBlankBtn" class="add-btn" title="插入空白任务">＋</button>
+  </div>
+
+  <div class="toolbar">
+    <button id="pickBtn" class="tool-btn" title="框选拾取窗口（Ctrl+Shift+Q）">⌖ 拾取</button>
+    <button id="linksBtn" class="tool-btn" title="批量导入链接">⇥ 链接导入</button>
+    <button id="clipBtn" class="tool-btn toggle" title="剪贴板网址自动暂存">剪贴板 开</button>
+  </div>
+
+  <section id="linksPanel" class="links" hidden>
+    <div class="links-head">
+      <span>链接导入</span>
+      <button id="linksClose" class="icon-btn" title="关闭">✕</button>
+    </div>
+    <textarea id="linksInput" placeholder="每行一个链接，支持 http(s) / magnet&#10;例如：https://example.com/article" spellcheck="false"></textarea>
+    <div class="links-actions">
+      <span class="links-hint">自动跳过重复链接，导入后后台补全标题和图标</span>
+      <button id="linksImportBtn" class="links-import">导入</button>
+    </div>
+  </section>
+
+  <main id="list" class="list"></main>
+
+  <section class="done-section">
+    <button class="done-toggle" id="doneToggle">
+      <span class="chev" id="doneChev">▾</span>
+      <span>已完成</span>
+      <span class="done-count" id="doneCount">0</span>
+    </button>
+    <div class="done-list" id="doneList"></div>
+  </section>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>

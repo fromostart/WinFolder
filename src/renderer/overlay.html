@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>WinFolder Overlay</title>
+<style>
+  html, body {
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: rgba(0, 0, 0, 0.32);
+    cursor: crosshair;
+    user-select: none;
+    font-family: "Segoe UI", "Microsoft YaHei", sans-serif;
+  }
+  #band {
+    position: fixed;
+    display: none;
+    border: 1.5px solid rgba(255, 255, 255, 0.9);
+    background: rgba(0, 122, 255, 0.18);
+    box-shadow: 0 0 0 1px rgba(0, 122, 255, 0.6), 0 8px 24px rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    pointer-events: none;
+  }
+  #hint {
+    position: fixed;
+    top: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(28, 28, 30, 0.78);
+    color: #fff;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+    white-space: nowrap;
+  }
+</style>
+</head>
+<body>
+  <div id="hint">松开鼠标拾取该窗口 · Esc 取消</div>
+  <div id="band"></div>
+<script>
+  (function () {
+    var band = document.getElementById('band');
+    var start = null;
+    var finished = false;
+
+    function draw(x, y) {
+      if (!start) return;
+      var left = Math.min(start.x, x);
+      var top = Math.min(start.y, y);
+      var width = Math.abs(x - start.x);
+      var height = Math.abs(y - start.y);
+      band.style.display = 'block';
+      band.style.left = left + 'px';
+      band.style.top = top + 'px';
+      band.style.width = width + 'px';
+      band.style.height = height + 'px';
+    }
+
+    function finish(event) {
+      if (finished) return;
+      finished = true;
+      band.style.display = 'none';
+      document.body.style.pointerEvents = 'none';
+      // 具体窗口由主进程在遮罩关闭后按鼠标位置读取，这里只负责发出完成信号。
+      window.overlayApi.pick({ x: event.screenX, y: event.screenY });
+    }
+
+    document.addEventListener('mousedown', function (event) {
+      if (event.button !== 0) return;
+      start = { x: event.clientX, y: event.clientY };
+      draw(event.clientX, event.clientY);
+    });
+
+    document.addEventListener('mousemove', function (event) {
+      draw(event.clientX, event.clientY);
+    });
+
+    document.addEventListener('mouseup', function (event) {
+      if (event.button !== 0) return;
+      finish(event);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape') {
+        if (finished) return;
+        finished = true;
+        window.overlayApi.cancel();
+      }
+    });
+
+    document.addEventListener('contextmenu', function (event) {
+      event.preventDefault();
+    });
+  })();
+</script>
+</body>
+</html>

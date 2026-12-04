@@ -1,0 +1,73 @@
+{
+  "name": "winfolder",
+  "productName": "窗口暂存夹",
+  "version": "1.0.0",
+  "description": "把窗口收进待办清单：Windows 桌面待办 + 窗口管理，拾取任意窗口、树形分组、一键唤回",
+  "author": "WinFolder",
+  "keywords": [
+    "todo",
+    "todolist",
+    "window-manager",
+    "windows",
+    "electron",
+    "productivity"
+  ],
+  "license": "MIT",
+  "private": true,
+  "main": "src/main/index.js",
+  "scripts": {
+    "start": "node scripts/start.js",
+    "dev": "node scripts/start.js",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder --win nsis portable",
+    "icon": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/make_icon.ps1"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "25.1.8"
+  },
+  "build": {
+    "appId": "com.winfolder.app",
+    "productName": "窗口暂存夹",
+    "asar": true,
+    "asarUnpack": [
+      "scripts/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "assets"
+    },
+    "files": [
+      "src/**/*",
+      "scripts/**/*",
+      "assets/**/*",
+      "package.json",
+      "README.md"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "executableName": "WinFolder",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        },
+        {
+          "target": "portable",
+          "arch": ["x64"]
+        }
+      ]
+    },
+    "nsis": {
+      "artifactName": "WinFolder-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "窗口暂存夹"
+    },
+    "portable": {
+      "artifactName": "WinFolder-Portable-${version}-${arch}.${ext}"
+    }
+  }
+}
