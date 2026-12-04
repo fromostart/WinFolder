@@ -4,6 +4,9 @@
 
 常驻 Windows 桌面的待办小窗：记录任务、拾取任意窗口、树形分组、点一下就把窗口找回来。数据全部保存在本地，不需要账号。
 
+<p align="center">
+  <img width="400" alt="WinFolder" src="https://github.com/user-attachments/assets/2082fea2-b08a-481a-bdd9-c4ca01bdba2d" />
+</p>
 ## 能做什么
 
 - **拾取窗口**：框选任意窗口（浏览器、聊天、文件夹、终端），任务自动带上图标、进程和当前标签页网址。
