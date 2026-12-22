@@ -1,8 +1,8 @@
 // 全局常量：IPC 通道、快捷键、默认配置、任务配色集中在此，避免魔法字符串散落。
 
 const APP_ID = 'com.winfolder.app';
-const PRODUCT_NAME = '窗口暂存夹';
-const WINDOW_TITLE = '窗口暂存夹';
+const PRODUCT_NAME = 'winfolder';
+const WINDOW_TITLE = 'winfolder';
 
 // 所有 IPC 通道名集中声明，主进程 / preload / 渲染层共用同一份。
 const IPC = {

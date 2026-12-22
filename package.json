@@ -1,6 +1,6 @@
 {
   "name": "winfolder",
-  "productName": "窗口暂存夹",
+  "productName": "winfolder",
   "version": "1.0.0",
   "description": "把窗口收进待办清单：Windows 桌面待办 + 窗口管理，拾取任意窗口、树形分组、一键唤回",
   "author": "WinFolder",
@@ -28,7 +28,7 @@
   },
   "build": {
     "appId": "com.winfolder.app",
-    "productName": "窗口暂存夹",
+    "productName": "winfolder",
     "asar": true,
     "asarUnpack": [
       "scripts/**"
@@ -46,7 +46,7 @@
     ],
     "win": {
       "icon": "assets/icon.ico",
-      "executableName": "WinFolder",
+      "executableName": "winfolder",
       "target": [
         {
           "target": "nsis",
@@ -59,15 +59,15 @@
       ]
     },
     "nsis": {
-      "artifactName": "WinFolder-Setup-${version}-${arch}.${ext}",
+      "artifactName": "winfolder-Setup-${version}-${arch}.${ext}",
       "oneClick": false,
       "perMachine": false,
       "allowToChangeInstallationDirectory": true,
       "createDesktopShortcut": true,
-      "shortcutName": "窗口暂存夹"
+      "shortcutName": "winfolder"
     },
     "portable": {
-      "artifactName": "WinFolder-Portable-${version}-${arch}.${ext}"
+      "artifactName": "winfolder-Portable-${version}-${arch}.${ext}"
     }
   }
 }

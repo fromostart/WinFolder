@@ -1,11 +1,17 @@
-# WinFolder · 窗口暂存夹
+# winfolder
 
 > 把窗口收进待办清单，需要时一键唤回。
 
 常驻 Windows 桌面的待办小窗：记录任务、拾取任意窗口、树形分组、点一下就把窗口找回来。数据全部保存在本地，不需要账号。
 
 <p align="center">
-  <img width="400" alt="WinFolder" src="docs/preview.png" />
+  <a href="https://github.com/fromostart/WinFolder/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E5%AE%89%E8%A3%85%E7%89%88-0078D4?style=for-the-badge&amp;logo=windows&amp;logoColor=white" alt="下载安装版"></a>
+  <a href="https://github.com/fromostart/WinFolder/releases/latest"><img src="https://img.shields.io/badge/%E4%B8%8B%E8%BD%BD-%E4%BE%BF%E6%90%BA%E7%89%88-00A4EF?style=for-the-badge&amp;logo=windows&amp;logoColor=white" alt="下载便携版"></a>
+  <a href="https://github.com/fromostart/WinFolder/releases"><img src="https://img.shields.io/github/v/release/fromostart/WinFolder?style=for-the-badge&amp;logo=github&amp;label=Release&amp;color=181717" alt="最新版本"></a>
+</p>
+
+<p align="center">
+  <img src="docs/winfolder-demo.gif" alt="winfolder 演示" width="720" />
 </p>
 
 ## 能做什么
@@ -19,10 +25,9 @@
 
 ## 快速开始
 
-直接下载运行：
+从 [GitHub Releases](https://github.com/fromostart/WinFolder/releases/latest) 下载安装版或便携版，双击即可运行。构建产物名称统一为 `winfolder-...`，安装后的快捷方式和应用名称也只显示 `winfolder`。
 
-- `WinFolder-Portable-1.0.0-x64.exe`：免安装，双击即用
-- `WinFolder-Setup-1.0.0-x64.exe`：安装版，带开始菜单和桌面快捷方式
+也可以先打开 [交互式体验原型](docs/winfolder-demo.html)，不需要安装，浏览器直接体验核心流程。
 
 从源码运行：
 

@@ -2,3 +2,8 @@ node_modules/
 dist/
 *.log
 .trae-html-share-packages/
+
+# 参赛材料（非项目运行所需）
+docs/submission/
+docs/参赛帖.md
+*.miora
